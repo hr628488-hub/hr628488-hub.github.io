@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encuesta de Temperatura – Santo Domingo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 { text-align: center; }
+    .question { margin-bottom: 15px; }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .submit {
+      background: #007bff;
+      color: white;
+      width: 100%;
+    }
+    .copy {
+      background: #28a745;
+      color: white;
+      width: 100%;
+      margin-top: 10px;
+    }
+    textarea {
+      width: 100%;
+      height: 200px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌡️ Encuesta de Temperatura<br>Santo Domingo</h1>
+
+    <form id="surveyForm">
+      <div class="question">
+        <label>1. ¿En qué momento del día sientes más calor?</label><br>
+        <select name="Momento del día" required>
+          <option value="">Seleccione</option>
+          <option>Mañana</option>
+          <option>Mediodía</option>
+          <option>Tarde</option>
+          <option>Noche</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>2. ¿Sientes que la temperatura ha aumentado últimamente?</label><br>
+        <select name="Cambio de temperatura" required>
+          <option value="">Seleccione</option>
+          <option>Mucho más alta</option>
+          <option>Un poco más alta</option>
+          <option>Igual</option>
+          <option>Más fresca</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>3. ¿Con qué frecuencia usas abanico o aire acondicionado?</label><br>
+        <select name="Uso de abanico/AC" required>
+          <option value="">Seleccione</option>
+          <option>Todo el día</option>
+          <option>Solo en la tarde/noche</option>
+          <option>Solo para dormir</option>
+          <option>Casi nunca</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>4. ¿El calor te ha hecho cambiar tus horarios?</label><br>
+        <select name="Cambio de horarios" required>
+          <option value="">Seleccione</option>
+          <option>Sí, mucho</option>
+          <option>Un poco</option>
+          <option>No</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>5. ¿Qué actividad se te hace más difícil por el calor?</label><br>
+        <select name="Actividad afectada" required>
+          <option value="">Seleccione</option>
+          <option>Caminar</option>
+          <option>Hacer ejercicio</option>
+          <option>Dormir</option>
+          <option>Trabajar o estudiar</option>
+          <option>Ninguna</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>6. ¿Notas diferencia de temperatura entre tu sector y otros?</label><br>
+        <select name="Diferencia por sector" required>
+          <option value="">Seleccione</option>
+          <option>Aquí hace más calor</option>
+          <option>Aquí es más fresco</option>
+          <option>No noto diferencia</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>7. ¿Qué tan tolerable consideras el calor actual?</label><br>
+        <select name="Nivel de tolerancia" required>
+          <option value="">Seleccione</option>
+          <option>Muy tolerable</option>
+          <option>Normal</option>
+          <option>Poco tolerable</option>
+          <option>Nada tolerable</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>8. ¿Qué haces primero para refrescarte?</label><br>
+        <select name="Forma de refrescarse" required>
+          <option value="">Seleccione</option>
+          <option>Tomar agua fría</option>
+          <option>Bañarme</option>
+          <option>Usar abanico/AC</option>
+          <option>Buscar sombra</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>9. ¿El calor afecta tu estado de ánimo?</label><br>
+        <select name="Estado de ánimo" required>
+          <option value="">Seleccione</option>
+          <option>Sí, mucho</option>
+          <option>Un poco</option>
+          <option>No</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>10. Comparado con años anteriores, Santo Domingo ahora es:</label><br>
+        <select name="Comparación anual" required>
+          <option value="">Seleccione</option>
+          <option>Mucho más caluroso</option>
+          <option>Un poco más caluroso</option>
+          <option>Igual</option>
+          <option>Más fresco</option>
+        </select>
+      </div>
+
+      <button type="submit" class="submit">Finalizar encuesta</button>
+    </form>
+
+    <div id="results" style="display:none;">
+      <h3>📋 Resultados</h3>
+      <textarea id="resultText" readonly></textarea>
+      <button class="copy" onclick="copyResults()">📎 Copiar resultados</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('surveyForm');
+    const resultsDiv = document.getElementById('results');
+    const resultText = document.getElementById('resultText');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = new FormData(form);
+      let output = 'Resultados de la encuesta – Santo Domingo\n';
+      output += '-----------------------------------\n';
+      data.forEach((value, key) => {
+        output += key + ': ' + value + '\n';
+      });
+      resultText.value = output;
+      form.style.display = 'none';
+      resultsDiv.style.display = 'block';
+      setTimeout(() => {
+        resultsDiv.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    });
+
+    function copyResults() {
+      navigator.clipboard.writeText(resultText.value)
+        .then(() => alert('✅ Resultados copiados.'))
+        .catch(() => alert('❌ Mantén presionado y copia manualmente.'));
+    }
+  </script>
+</body>
+</html>
